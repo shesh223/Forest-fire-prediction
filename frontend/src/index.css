@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Outfit', sans-serif;
+  background-color: #0D0D11;
+  color: #E4E4E7;
+}
+
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Cyberpunk Utilities */
+.cyber-bg-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(157, 78, 221, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(157, 78, 221, 0.04) 1px, transparent 1px);
+}
+
+.cyber-panel {
+  background: rgba(22, 22, 31, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(157, 78, 221, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cyber-panel:hover {
+  border-color: rgba(157, 78, 221, 0.4);
+  box-shadow: 0 8px 32px 0 rgba(157, 78, 221, 0.1);
+}
+
+.cyber-panel-danger {
+  border-color: rgba(255, 42, 0, 0.3);
+  background: rgba(26, 13, 13, 0.8);
+}
+
+.cyber-panel-danger:hover {
+  border-color: rgba(255, 42, 0, 0.6);
+  box-shadow: 0 8px 32px 0 rgba(255, 42, 0, 0.15);
+}
+
+/* Glow effects */
+.glow-purple {
+  text-shadow: 0 0 10px rgba(157, 78, 221, 0.6);
+}
+
+.glow-orange {
+  text-shadow: 0 0 10px rgba(255, 42, 0, 0.6);
+}
+
+.glow-amber {
+  text-shadow: 0 0 10px rgba(255, 183, 3, 0.6);
+}
+
+/* Custom Animations */
+@keyframes cyber-pulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 8px rgba(255, 42, 0, 0.8));
+  }
+}
+
+.animate-cyber-pulse {
+  animation: cyber-pulse 2s infinite ease-in-out;
+}
+
+@keyframes terminal-cursor {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.terminal-cursor::after {
+  content: '_';
+  animation: terminal-cursor 1s infinite;
+}
+
+/* Leaflet Dark Theme Overrides */
+.leaflet-container {
+  background-color: #0D0D11 !important;
+  font-family: 'Outfit', sans-serif !important;
+}
+
+.leaflet-bar {
+  border: 1px solid rgba(157, 78, 221, 0.3) !important;
+  box-shadow: none !important;
+}
+
+.leaflet-bar a {
+  background-color: #16161F !important;
+  color: #9D4EDD !important;
+  border-bottom: 1px solid rgba(157, 78, 221, 0.2) !important;
+  transition: all 0.2s ease;
+}
+
+.leaflet-bar a:hover {
+  background-color: #9D4EDD !important;
+  color: #0D0D11 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #16161F !important;
+  color: #E4E4E7 !important;
+  border: 1px solid rgba(157, 78, 221, 0.4) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-popup-tip {
+  background: #16161F !important;
+  border-left: 1px solid rgba(157, 78, 221, 0.4) !important;
+  border-bottom: 1px solid rgba(157, 78, 221, 0.4) !important;
+}
+
+.leaflet-popup-close-button {
+  color: #A78BFA !important;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0D11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27273F;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9D4EDD;
+}

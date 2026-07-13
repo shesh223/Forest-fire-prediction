@@ -1,0 +1,7 @@
+{
+  "phone_number": "YOUR_PHONE_NUMBER_HERE",
+  "twilio_sid": "YOUR_TWILIO_ACCOUNT_SID_HERE",
+  "twilio_token": "YOUR_TWILIO_AUTH_TOKEN_HERE",
+  "twilio_sender": "YOUR_TWILIO_SENDER_NUMBER_HERE",
+  "openweathermap_api_key": ""
+}
